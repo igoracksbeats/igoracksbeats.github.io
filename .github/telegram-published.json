@@ -1,7 +1,8 @@
 {
   "audio/undeterred.mp3": {
-    "status": "pending",
+    "status": "sent",
     "sha256": "265676a13c2e8891eefa56bb2156ffaba8d118364aca75d82fbe07584cdee49c",
-    "title": "Undeterred"
+    "title": "Undeterred",
+    "message_id": 5
   }
 }
