@@ -34,5 +34,10 @@
     "sha256": "ef8cc05288b0df16b6ca8f430dbefd14f8758626e4a9e697fc6ea02182bbd12d",
     "title": "Birds",
     "message_id": 10
+  },
+  "audio/goatbell.mp3": {
+    "status": "pending",
+    "sha256": "59c815dfdff8e94d7246255dc99f0adf6e48783b528cac46bd29afd2c927da03",
+    "title": "Goat Bell"
   }
 }
