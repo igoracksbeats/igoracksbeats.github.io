@@ -4,5 +4,10 @@
     "sha256": "265676a13c2e8891eefa56bb2156ffaba8d118364aca75d82fbe07584cdee49c",
     "title": "Undeterred",
     "message_id": 5
+  },
+  "audio/bizet.mp3": {
+    "status": "pending",
+    "sha256": "501f5361e95796620be71f0a1807b502f8ffe52720b7a020498e778780bcd673",
+    "title": "Bizet"
   }
 }
