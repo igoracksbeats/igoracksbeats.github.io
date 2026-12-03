@@ -69,10 +69,6 @@ def api(token, method, fields, audio=None):
         raise RuntimeError(f"{method}: {type(e).__name__}") from None
     print(f"{method}: {'OK' if body.get('ok') else 'rejected'}", flush=True)
     return body
-        raise RuntimeError(f"Telegram HTTP {e.code}; delivery status uncertain") from None
-    except Exception:
-        raise RuntimeError("Telegram connection failed; delivery status uncertain") from None
-    return body
 
 def main():
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
