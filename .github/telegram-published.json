@@ -24,8 +24,9 @@
     "message_id": 8
   },
   "audio/sugarplug.mp3": {
-    "status": "pending",
+    "status": "sent",
     "sha256": "eab9c6592efebd413715060f47e026c98302ddc62d4a1f19000bbe24b1c73738",
-    "title": "Sugar Plug"
+    "title": "Sugar Plug",
+    "message_id": 9
   }
 }
