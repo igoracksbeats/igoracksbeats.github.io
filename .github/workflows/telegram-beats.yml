@@ -1,0 +1,35 @@
+name: Publish beats to Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many oldest unpublished beats to send"
+        type: number
+        default: 2
+        required: true
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/telegram-beats.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-beats
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish oldest first
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BEAT_COUNT: ${{ inputs.count || 2 }}
+        run: python3 .github/publish_telegram.py
