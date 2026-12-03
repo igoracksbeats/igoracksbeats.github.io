@@ -52,5 +52,10 @@
     "sha256": "49edcdf149ff629d0a67f19fa35e41812754db086874159aca41f024acfbf01d",
     "title": "GYM",
     "message_id": 13
+  },
+  "audio/002 - 144 bpm E Minor - Game.mp3": {
+    "status": "pending",
+    "sha256": "567f8ba6872f0cb06b310dfcadf20db95a78e500b1b6fb2e6e7bc9e32a706319",
+    "title": "Game"
   }
 }
