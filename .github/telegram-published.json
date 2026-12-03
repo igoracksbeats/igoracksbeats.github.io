@@ -12,8 +12,9 @@
     "message_id": 6
   },
   "audio/elevator.mp3": {
-    "status": "pending",
+    "status": "sent",
     "sha256": "6688410208c21467411cdd79f5a396cf63c9ce90e34b3cd37e6192d4c95f422f",
-    "title": "Elevator"
+    "title": "Elevator",
+    "message_id": 7
   }
 }
