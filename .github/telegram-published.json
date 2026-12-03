@@ -28,5 +28,10 @@
     "sha256": "eab9c6592efebd413715060f47e026c98302ddc62d4a1f19000bbe24b1c73738",
     "title": "Sugar Plug",
     "message_id": 9
+  },
+  "audio/birds.mp3": {
+    "status": "pending",
+    "sha256": "ef8cc05288b0df16b6ca8f430dbefd14f8758626e4a9e697fc6ea02182bbd12d",
+    "title": "Birds"
   }
 }
