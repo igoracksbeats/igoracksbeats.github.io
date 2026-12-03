@@ -36,8 +36,9 @@
     "message_id": 10
   },
   "audio/goatbell.mp3": {
-    "status": "pending",
+    "status": "sent",
     "sha256": "59c815dfdff8e94d7246255dc99f0adf6e48783b528cac46bd29afd2c927da03",
-    "title": "Goat Bell"
+    "title": "Goat Bell",
+    "message_id": 11
   }
 }
