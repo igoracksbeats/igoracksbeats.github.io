@@ -6,8 +6,9 @@
     "message_id": 5
   },
   "audio/bizet.mp3": {
-    "status": "pending",
+    "status": "sent",
     "sha256": "501f5361e95796620be71f0a1807b502f8ffe52720b7a020498e778780bcd673",
-    "title": "Bizet"
+    "title": "Bizet",
+    "message_id": 6
   }
 }
