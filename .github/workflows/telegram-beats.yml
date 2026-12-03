@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/telegram-beats.yml'
+      - '.github/publish_telegram.py'
 
 permissions:
   contents: write

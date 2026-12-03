@@ -9,6 +9,8 @@ import sys
 import time
 import urllib.request
 import urllib.error
+import urllib.parse
+import re
 import uuid
 
 CHAT = "@igoracksbeats"
@@ -42,19 +44,31 @@ def api(token, method, fields, audio=None):
     if audio:
         parts += [f'--{boundary}\r\nContent-Disposition: form-data; name="audio"; filename="beat.mp3"\r\nContent-Type: audio/mpeg\r\n\r\n'.encode(), audio.read_bytes(), b"\r\n"]
     parts.append(f"--{boundary}--\r\n".encode())
-    req = urllib.request.Request("https://api.telegram.org/bot" + token + "/" + method,
-        data=b"".join(parts), headers={"Content-Type": "multipart/form-data; boundary=" + boundary})
+    if audio is None:
+        req = urllib.request.Request("https://api.telegram.org/bot" + token + "/" + method,
+            data=urllib.parse.urlencode(fields).encode(), headers={"Content-Type": "application/x-www-form-urlencoded"})
+    else:
+        req = urllib.request.Request("https://api.telegram.org/bot" + token + "/" + method,
+            data=b"".join(parts), headers={"Content-Type": "multipart/form-data; boundary=" + boundary})
+    print("Telegram API:", method, flush=True)
     try:
         with urllib.request.urlopen(req, timeout=120) as response:
             body = json.load(response)
     except urllib.error.HTTPError as e:
-        # Do not print URLs or request objects: the API URL contains a credential.
         try:
             body = json.loads(e.read())
         except Exception:
-            raise RuntimeError(f"Telegram HTTP {e.code}; delivery status uncertain") from None
+            raise RuntimeError(f"{method}: HTTP {e.code}, non-JSON response") from None
         if not body.get("ok") and 400 <= e.code < 500:
+            print(f"{method}: Telegram rejected request, code {e.code}", flush=True)
             return body
+        raise RuntimeError(f"{method}: HTTP {e.code}") from None
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"{method}: network error ({type(e.reason).__name__})") from None
+    except Exception as e:
+        raise RuntimeError(f"{method}: {type(e).__name__}") from None
+    print(f"{method}: {'OK' if body.get('ok') else 'rejected'}", flush=True)
+    return body
         raise RuntimeError(f"Telegram HTTP {e.code}; delivery status uncertain") from None
     except Exception:
         raise RuntimeError("Telegram connection failed; delivery status uncertain") from None
@@ -64,6 +78,8 @@ def main():
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         sys.exit("Missing repository secret TELEGRAM_BOT_TOKEN. Nothing was sent.")
+    if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
+        sys.exit("TGTOKEN contains an invalid format. Expected only the bot token, without labels or quotation marks.")
     count = int(os.environ.get("BEAT_COUNT", "2"))
     if not 1 <= count <= 11:
         sys.exit("Count must be 1–11.")
@@ -115,6 +131,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except RuntimeError as e:
+        sys.exit(str(e))
     except Exception as e:
         # Avoid a traceback with potentially sensitive request context.
         sys.exit("Publisher stopped: " + type(e).__name__ + ". Check the delivery journal before retrying.")
