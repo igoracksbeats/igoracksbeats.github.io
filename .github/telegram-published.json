@@ -46,5 +46,10 @@
     "sha256": "c391debc704665f8343af269e3200b0fb9333434c9240feef580d92f80eb5136",
     "title": "Chopin",
     "message_id": 12
+  },
+  "audio/003 - 156 bpm G Minor - GYM.mp3": {
+    "status": "pending",
+    "sha256": "49edcdf149ff629d0a67f19fa35e41812754db086874159aca41f024acfbf01d",
+    "title": "GYM"
   }
 }
