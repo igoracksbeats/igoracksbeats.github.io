@@ -18,8 +18,9 @@
     "message_id": 7
   },
   "audio/valkiria.mp3": {
-    "status": "pending",
+    "status": "sent",
     "sha256": "4ccec57f47e6949dca008e83ba1c9b8be31ef6a51d6ace769ba4c98a0c6d93f4",
-    "title": "Valkiria"
+    "title": "Valkiria",
+    "message_id": 8
   }
 }
