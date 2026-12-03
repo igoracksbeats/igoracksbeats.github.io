@@ -32,5 +32,5 @@ jobs:
       - name: Publish oldest first
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TGTOKEN || secrets.TELEGRAM_BOT_TOKEN }}
-          BEAT_COUNT: ${{ inputs.count || 2 }}
+          BEAT_COUNT: ${{ inputs.count || 11 }}
         run: python3 .github/publish_telegram.py
