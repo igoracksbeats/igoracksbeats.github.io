@@ -40,5 +40,10 @@
     "sha256": "59c815dfdff8e94d7246255dc99f0adf6e48783b528cac46bd29afd2c927da03",
     "title": "Goat Bell",
     "message_id": 11
+  },
+  "audio/chopin.mp3": {
+    "status": "pending",
+    "sha256": "c391debc704665f8343af269e3200b0fb9333434c9240feef580d92f80eb5136",
+    "title": "Chopin"
   }
 }
