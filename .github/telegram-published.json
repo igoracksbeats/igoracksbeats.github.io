@@ -30,8 +30,9 @@
     "message_id": 9
   },
   "audio/birds.mp3": {
-    "status": "pending",
+    "status": "sent",
     "sha256": "ef8cc05288b0df16b6ca8f430dbefd14f8758626e4a9e697fc6ea02182bbd12d",
-    "title": "Birds"
+    "title": "Birds",
+    "message_id": 10
   }
 }
